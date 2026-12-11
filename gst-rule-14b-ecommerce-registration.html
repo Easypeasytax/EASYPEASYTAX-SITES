@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GST Rule 14B for E-commerce Sellers | EasyPeasyTax</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/style.css">
 <meta name="description" content="Find out who can register for GST using a marketplace warehouse under Rule 14B, how the ₹2.5 lakh threshold works, and how to file GST REG-01.">
 <style>
 :root{--coral:#ff6f61;--link:#9d352c;--ink:#2c2c2c;--muted:#595959;--panel:#f9f9f9;--line:#e9e2e0;--tint:#fff1ee}
@@ -14,9 +14,6 @@ a{color:var(--link);text-underline-offset:.2em}
 a:focus-visible{outline:3px solid var(--link);outline-offset:4px}
 header{border-bottom:1px solid var(--line)}
 .wrap{width:min(1080px,calc(100% - 2.5rem));margin-inline:auto}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:74px}
-.brand{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;font-weight:750}
-.brand img{height:44px;width:auto;max-width:165px;object-fit:contain}
 nav a{font-weight:650}
 .languages{display:flex;flex-wrap:wrap;gap:.35rem;padding:.6rem 0 .85rem}
 .languages[hidden]{display:none}
@@ -46,46 +43,48 @@ footer{border-top:1px solid var(--line);background:var(--panel);padding:1.5rem 0
 @media(max-width:740px){.layout{display:flex;flex-direction:column;gap:2rem}.layout>aside{order:-1}.toc{position:static}.toc ul{display:flex;flex-wrap:wrap;gap:.45rem 1rem}.toc li{margin:0}}
 </style>
 <style>
-/* Spacing fixes for this article only */
-.article-page #article section {
-  padding: 0;
-  margin: 0 0 24px;
+.article-page { padding-top: 0; }
+.article-page #header-placeholder {
+  min-height: var(--fixed-header-height, 0px);
 }
-
-.article-page #article section:last-child {
-  margin-bottom: 0;
-}
-
-.article-page #article p {
-  margin: 0 0 10px;
-}
-
-.article-page #article h2 {
-  margin: 0 0 12px;
-}
-
-.article-page #article .callout {
-  margin: 14px 0;
-}
-
-/* Remove the shared homepage hero's large flex gap */
-.article-page .hero {
+.article-page .article-controls { padding-top: .5rem; }
+.article-page #article-panel .hero {
   display: block;
+  padding-block: clamp(2rem, 4vw, 3.5rem);
 }
-
-.article-page .hero p {
-  margin-bottom: 12px;
+.article-page #article-panel article section {
+  padding: 0;
+  scroll-margin-top: calc(var(--fixed-header-height, 0px) + 1rem);
+}
+.article-page #article-panel article h2,
+.article-page #article-panel .toc h2 { text-align: start; }
+.article-page #article-panel nav.toc {
+  display: block;
+  top: calc(var(--fixed-header-height, 0px) + 1rem);
+}
+.article-page #article-panel .toc ul { display: block; }
+.article-page #article-panel .toc li { margin: 0; }
+.article-page #article-panel .toc a {
+  display: inline-block;
+  padding: .3rem 0;
+}
+.article-page .article-footer-link { margin-bottom: 2rem; }
+@media (max-width:740px) {
+  .article-page #article-panel nav.toc { position: static; }
+  .article-page #article-panel .toc ul {
+    display: flex;
+    justify-content: flex-start;
+  }
 }
 </style>
 </head>
 <body class="article-page">
 <div id="header-placeholder"></div>
-<a class="brand" href="https://www.easypeasytax.com/" aria-label="EasyPeasyTax home"><img src="https://www.easypeasytax.com/logowb.png" alt="EasyPeasyTax"></a>
-</div><div class="wrap"><div class="languages" role="tablist" aria-label="Article language" hidden>
+<div class="wrap article-controls"><div class="languages" role="tablist" aria-label="Article language" hidden>
 <button type="button" role="tab" id="tab-en" data-language="en" aria-selected="true" aria-controls="article-panel" lang="en">English</button>
 <button type="button" role="tab" id="tab-hi" data-language="hi" aria-selected="false" aria-controls="article-panel" lang="hi" tabindex="-1">हिन्दी</button>
 <button type="button" role="tab" id="tab-hinglish" data-language="hinglish" aria-selected="false" aria-controls="article-panel" lang="hi-Latn" tabindex="-1">Hinglish</button>
-</div></div></header>
+</div></div>
 <main><div id="article-panel" role="tabpanel" aria-labelledby="tab-en" tabindex="0">
 <div class="hero"><div class="wrap">
 <p class="kicker">GST update</p>
@@ -138,7 +137,7 @@ footer{border-top:1px solid var(--line);background:var(--panel);padding:1.5rem 0
 </nav></aside>
 </div>
 </div>
- <a href="/blog" class="back-button">← Back to Blog</a>
+<div class="wrap article-footer-link"><a class="back-to-blog" href="/blog.html">Back to blog</a></div>
 </main>
 <footer><p><em>Disclaimer: This article is for informational purposes only and not a substitute for legal advice. For tailored guidance, consult a tax or legal professional.</em></p>&copy;2026. EasyPeasyTax</footer>
 <script>
@@ -147,6 +146,8 @@ const tabs = [...tabList.querySelectorAll('button')];
 const panel = document.querySelector('#article-panel');
 const fields = [...panel.querySelectorAll('.hero p, h1, article h2, article p:not(:has(a)), article li:not(:has(a)), article summary, .toc h2, .toc a, article a')];
 const original = fields.map(field => field.innerHTML);
+const footerDisclaimer = document.querySelector("footer p em");
+const originalDisclaimer = footerDisclaimer.textContent;
 const translations = {
   hi: `GST अपडेट
 नियम 14B के तहत ऑनलाइन विक्रेताओं का GST पंजीकरण
@@ -216,7 +217,7 @@ Aam sawaal
 Official references`
 };
 const labels = {
-  en: ['en-IN', 'Back to blog', 'For informational purposes only. No solicitation of legal services.', 'Rule 14B guide'],
+  en: ['en-IN', 'Back to blog', originalDisclaimer, 'Rule 14B guide'],
   hi: ['hi-IN', 'ब्लॉग पर वापस जाएँ', 'केवल जानकारी के लिए। कानूनी सेवाओं का आग्रह नहीं।', 'नियम 14B की मार्गदर्शिका'],
   hinglish: ['hi-Latn-IN', 'Blog par wapas jaayein', 'Sirf jaankari ke liye. Legal services ke liye koi solicitation nahi hai.', 'Rule 14B ki guide']
 };
@@ -228,7 +229,7 @@ function selectLanguage(tab) {
 
   document.documentElement.lang = locale;
   document.querySelector('.back-to-blog').textContent = back;
-  document.querySelector('footer p').textContent = footer;
+  footerDisclaimer.textContent = footer;
   document.querySelector('article').setAttribute('aria-label', articleLabel);
   document.querySelector('.toc').setAttribute('aria-label', copy[copy.length - 6]);
   fields.forEach((field, index) => { field.innerHTML = copy[index]; });
@@ -258,15 +259,34 @@ tabs.forEach((tab, index) => {
 tabList.hidden = false;
 </script>
 <script>
-fetch("header.html")
-.then(res => res.text())
-.then(data => {
-document.getElementById("header-placeholder").innerHTML = data;
-});
+const headerPlaceholder = document.querySelector('#header-placeholder');
+fetch('/header.html')
+  .then(response => {
+    if (!response.ok) throw new Error('Site header unavailable');
+    return response.text();
+  })
+  .then(markup => {
+    headerPlaceholder.innerHTML = markup;
+    const siteHeader = headerPlaceholder.querySelector('header');
+    if (!siteHeader) return;
+
+    const reserveHeaderSpace = () => {
+      const isFixed = getComputedStyle(siteHeader).position === 'fixed';
+      const height = isFixed ? siteHeader.getBoundingClientRect().height : 0;
+      document.body.style.setProperty('--fixed-header-height', Math.ceil(height) + 'px');
+    };
+
+    reserveHeaderSpace();
+    new ResizeObserver(reserveHeaderSpace).observe(siteHeader);
+    window.addEventListener('resize', reserveHeaderSpace);
+  })
+  .catch(() => {
+    headerPlaceholder.innerHTML = '<div class="wrap"><a href="/">EasyPeasyTax</a></div>';
+  });
 </script>
 <script data-goatcounter="https://easypeasytax.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
-  <script src="script.js"></script>
-<noscript><p style="padding:24px">English article is available above. Enable JavaScript for language switching and the interactive checklist.</p></noscript>
+  <script src="/script.js"></script>
+<noscript><p style="padding:24px">English article is available above. Enable JavaScript for language switching.</p></noscript>
 </body>
 </html>
